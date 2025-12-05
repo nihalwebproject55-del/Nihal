@@ -1,0 +1,193 @@
+* {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base body */
+body {
+  background: #f4f4f4;
+  font-family: 'Arial', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Full-screen dark overlay */
+.emptybox {
+  
+  position: fixed;
+  inset: 0;
+  display: block;
+  opacity:0.8;
+  position:absolute;
+  background-color:black;
+  z-index: 1;
+  animation: fadeIn 0.8s ease;
+}
+
+/* Top bar */
+.nav {
+  background-color: rgb(255, 99, 71);
+  padding: 10px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+  z-index: 2;
+  position: relative;
+}
+
+/* Individual card */
+.cantainer {
+  background-color: black;
+  color: white;
+  width: 100%;
+  max-width: 380px;
+  min-height: 180px;
+  padding: 20px;
+  margin: 15px;
+  display: inline-block;
+  border-radius: 12px;
+  vertical-align: top;
+  animation: slideUp 0.3s ease;
+  transition: transform 0.2s;
+  z-index:5;
+}
+
+.cantainer:hover {
+  transform: scale(1.03);
+}
+
+.cantainer h1 {
+  color: rgb(255, 99, 71);
+  margin-bottom: 10px;
+}
+
+/* Delete button */
+.cantainer button {
+  background-color: red;
+  border-radius: 50px;
+  margin-top: 20px;
+  width: 80px;
+  height: 32px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: 10.3s;
+}
+
+.cantainer button:hover {
+  background-color: darkred;
+  transform: scale(1.1);
+}
+
+/* Floating + button */
+#btnout {
+  background-color: red;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 15;
+  border: none;
+  font-size: 35px;
+  color: black;
+  cursor: pointer;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+#btnout:hover {
+  transform: scale(1.1);
+}
+
+/* Popup form box */
+.input-container {
+  position: fixed;
+  z-index: 20;
+  background-color: rgb(255, 99, 71);
+  width: 90%;
+  max-width: 480px;
+  padding: 20px;
+  border-radius: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  animation: popIn 0.35s ease;
+  
+}
+
+.input-container h1 {
+  text-align: center;
+  color: white;
+  font-size: 22px;
+}
+
+.input-container input,
+.input-container textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid white;
+  background: transparent;
+  color: white;
+  margin-top: 15px;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.input-container input::placeholder,
+.input-container textarea::placeholder {
+  color: white;
+}
+
+/* Submit & cancel buttons */
+.input-container button {
+  background-color: black;
+  color: white;
+  padding: 10px;
+  border: none;
+  margin-top: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 48%;
+  transition: 0.3s;
+}
+
+.input-container button:hover {
+  opacity: 0.8;
+}
+
+/* Layout of cards */
+#total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: translate(-50%, -40%) scale(0.8); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .cantainer {
+    width: 90%;
+  }
+}
